@@ -1,0 +1,15 @@
+data/
+runs/
+*.pt
+*.pth
+*.npz
+*.zip
+*.csv
+*.png
+*.jpg
+*.pdf
+*.tex
+__pycache__/
+.venv*/
+*.egg-info/
+.ipynb_checkpoints/

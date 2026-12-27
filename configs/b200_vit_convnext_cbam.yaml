@@ -1,0 +1,74 @@
+{
+  "data": {
+    "root": "data/Brain Disease",
+    "manifest": "data/manifest.csv",
+    "image_size": 224,
+    "workers": 4,
+    "batch_size": 16,
+    "balance": "weighted_loss",
+    "balance_power": 0.5,
+    "mean": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "std": [
+      0.5,
+      0.5,
+      0.5
+    ]
+  },
+  "model": {
+    "name": "vit_convnext_fusion",
+    "pretrained": true,
+    "drop_rate": 0.1,
+    "drop_path_rate": 0.1,
+    "hybrid": {
+      "vit_name": "vit_base_patch16_224",
+      "convnext_name": "convnext_tiny",
+      "vit_checkpoint": "runs/b200_mig_vit/best.pt",
+      "vit_lr_multiplier": 0.4,
+      "cbam": true,
+      "cbam_reduction": 16,
+      "fusion_hidden": 384,
+      "fusion_dropout": 0.3
+    }
+  },
+  "augment": {
+    "rotation": 8,
+    "translate": 0.025,
+    "scale": [
+      0.95,
+      1.05
+    ],
+    "horizontal_flip": 0.0,
+    "brightness": 0.1,
+    "contrast": 0.1,
+    "gamma": 0.1,
+    "noise_std": 0.015,
+    "noise_p": 0.25,
+    "mixup_alpha": 0.0
+  },
+  "train": {
+    "seed": 42,
+    "epochs": 50,
+    "min_epochs": 12,
+    "patience": 10,
+    "min_delta": 0.0005,
+    "lr": 2.5e-05,
+    "head_lr_multiplier": 5.0,
+    "weight_decay": 0.05,
+    "warmup_epochs": 4,
+    "min_lr_ratio": 0.05,
+    "label_smoothing": 0.05,
+    "grad_clip": 1.0,
+    "accum_steps": 8,
+    "amp": "bf16",
+    "ema_decay": 0.995,
+    "fused_adamw": true,
+    "tf32": true,
+    "deterministic": false,
+    "clean_train_eval": true,
+    "selection_metric": "macro_f1"
+  }
+}
