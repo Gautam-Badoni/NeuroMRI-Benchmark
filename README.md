@@ -1,6 +1,33 @@
 # NeuroMRI Benchmark
 
-Research code for ten-class MRI classification using ViT, Swin, ConvNeXt and two ViT–ConvNeXt fusion variants. The comparison includes an equal-weight ViT and Swin probability ensemble. This software is for research only. The image groups do not establish patient independence.
+Research code and split metadata for ten-class MRI classification. Image groups do not establish patient independence. These models have no clinical validation.
+
+## Paper supplement
+
+Download the [manifest](split/manifest.csv), [exclusion log](split/manifest.excluded.csv) and [split audit](split/manifest.audit.json) from the split directory using GitHub’s raw download button, or clone the repository. Keep the original CSV line endings. These files are derived from [NeuroMRI v1, Sadman Sadik Khan, CC BY 4.0](https://doi.org/10.17632/pkmft4d27w.1). We added image hashes, similarity groups, split assignments and reasons for exclusion. The repository omits MRI pixels, individual predictions and trained weights.
+
+The manifest has 15,282 training, 3,275 validation and 3,275 test images. All 4,131 exclusions came from candidate similarity groups spanning multiple labels. Membership does not establish that images are duplicates.
+
+Run these checks from the repository root after installing dependencies. No checkpoint is needed.
+
+    python verify_split.py
+    python source_checks.py --from-counts
+
+The first command checks both CSV SHA-256 digests, group separation and class counts. The second recomputes two-sided Fisher tests for Normal images using published counts. Rows are JPEG and PNG. Columns are incorrect and correct. To recompute counts from your own exports, run python source_checks.py --runs runs with hybrid_cbam_val/predictions.csv and final_cbam_test_verified/predictions.csv under runs.
+
+## Margin control
+
+Download the original version 1 images and metadata.json. ROOT must contain Brain Disease/AD Mild/AD Mild 101.jpg. On Linux remove any trailing space in the Brain Disease folder name. Use the original 224 by 224 images, excluding __MACOSX. Replace ROOT and metadata.json with your paths.
+
+    python appearance.py split/manifest.csv ROOT metadata.json margin_output
+
+The script counts dark rows and columns from each edge, fits a depth-four class-balanced decision tree on the training split, and saves source counts and confusion matrices. Test balanced accuracy was 42.15%. A margin classifier measures information in image preparation. It cannot establish neural reliance. See benchmark.py for the separate paired border intervention.
+
+For a fresh replay use python regenerate.py ROOT replay/manifest.csv and compare its SHA-256 with split/manifest.csv. This uses seed 42 and the original case-insensitive ordering. For the paper runs, copy the supplied split files into data without changing their bytes. Keep existing experiment files separate.
+
+## Repeated training
+
+Use python dgx_followup.py --train-repeats with the original seed-42 ViT and fusion run directories, histories and weights. Each new seed trains its own ViT before the two fusion variants. Use --confirm-final-test only for the frozen seed-42 comparison. For the paired figure extract paired_validation.csv into newres and run python seed_plot.py. Run python -m unittest test_analysis test_repeats for the statistical and summary tests.
 
 ## Data and environment
 
@@ -11,11 +38,11 @@ Obtain [NeuroMRI v1 by Sadman Sadik Khan](https://doi.org/10.17632/pkmft4d27w.1)
     python verify_model.py
     python test_analysis.py
 
+
 ## New experiment
 
-For a new split, extract the source under data/Brain Disease and choose a single version. Check exclusions before training. Example settings below define a new split. Never substitute this split for a previous manifest without checking its digest.
+For a clean run, place the image root under data/Brain Disease and copy the three supplied split files into data. Use a separate directory for new training.
 
-    python -m neuromri prepare --root "data/Brain Disease" --out data/manifest.csv --seed 42
     for run in mig_vit vit_bs64 swin_base convnext_tiny vit_convnext vit_convnext_cbam; do
         python -m neuromri train --config "configs/b200_${run}.yaml" --device cuda --out "runs/b200_${run}" || break
     done
@@ -36,7 +63,6 @@ For the paired perturbation, only pixels with every channel below 0.02, connecte
 ## Analysis tools
 
 - cost.py counts parameters and approximates dense forward FLOPs.
-- check.py tests a reconstructed training support vector against high-precision logs. It requires original histories under runs/b200_*.
 - roc.py and source_checks.py read predictions in runs/final_cbam_test_verified and runs/hybrid_cbam_val. ROC plotting uses NumPy 2 or later.
 - verify_model.py checks registry defaults, parameter count and output shape without pretrained downloads.
 

@@ -1,0 +1,88 @@
+{
+  "dataset_doi": "10.17632/pkmft4d27w.1",
+  "variant": "unknown",
+  "representations_discovered": {
+    "unknown": 25963
+  },
+  "seed": 42,
+  "requested_fractions": [
+    0.7,
+    0.15,
+    0.15
+  ],
+  "expected_counts": {
+    "AD Mild": 896,
+    "AD Moderate": 489,
+    "AD Very Mild": 2240,
+    "BT Glioma": 2999,
+    "BT Meningioma": 3024,
+    "BT Pituitary": 3472,
+    "Brain Stroke": 1278,
+    "Multiple Sclerosis": 3190,
+    "Normal": 7475,
+    "Parkinson Disease": 900
+  },
+  "discovered_class_counts": {
+    "AD Mild": 896,
+    "AD Moderate": 489,
+    "AD Very Mild": 2240,
+    "Brain Stroke": 1278,
+    "BT Glioma": 2999,
+    "BT Meningioma": 3024,
+    "BT Pituitary": 3472,
+    "Multiple Sclerosis": 3190,
+    "Normal": 7475,
+    "Parkinson Disease": 900
+  },
+  "retained": 21832,
+  "excluded": 4131,
+  "cross_label_candidates": 4131,
+  "groups": 15654,
+  "largest_group": 38,
+  "hash_radius": 5,
+  "rotation_sweep_degrees": [
+    5.0,
+    10.0
+  ],
+  "counts": {
+    "train": {
+      "AD Mild": 367,
+      "AD Moderate": 265,
+      "AD Very Mild": 957,
+      "Brain Stroke": 768,
+      "BT Glioma": 1990,
+      "BT Meningioma": 1911,
+      "BT Pituitary": 2086,
+      "Multiple Sclerosis": 1920,
+      "Normal": 4402,
+      "Parkinson Disease": 616
+    },
+    "val": {
+      "AD Mild": 79,
+      "AD Moderate": 57,
+      "AD Very Mild": 205,
+      "Brain Stroke": 165,
+      "BT Glioma": 426,
+      "BT Meningioma": 410,
+      "BT Pituitary": 447,
+      "Multiple Sclerosis": 411,
+      "Normal": 943,
+      "Parkinson Disease": 132
+    },
+    "test": {
+      "AD Mild": 79,
+      "AD Moderate": 57,
+      "AD Very Mild": 205,
+      "Brain Stroke": 165,
+      "BT Glioma": 426,
+      "BT Meningioma": 410,
+      "BT Pituitary": 447,
+      "Multiple Sclerosis": 411,
+      "Normal": 943,
+      "Parkinson Disease": 132
+    }
+  },
+  "patient_group_csv_supplied": false,
+  "patient_group_coverage": 0.0,
+  "warning": "Perceptual grouping is heuristic; patient independence is not established unless complete reliable IDs are available."
+}
